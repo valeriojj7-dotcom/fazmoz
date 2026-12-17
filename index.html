@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FazMoz MZ — Encontra profissionais de confiança</title><meta name="description" content="Marketplace de serviços em Moçambique. Encontra profissionais de confiança. Resolve o que precisas.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6e4f">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f6f8f7;color:#10231c}
+header{position:sticky;top:0;background:#073b2a;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-size:28px;font-weight:900}.logo span{color:#ffc53d}nav button{background:none;border:0;color:#fff;font-weight:700;margin:0 6px;cursor:pointer}
+.hero{background:linear-gradient(120deg,#073b2a,#0b6e4f 55%,#f2a900);color:#fff;padding:64px 5%}
+.hero h1{font-size:clamp(34px,6vw,64px);max-width:800px;line-height:1.02;margin:0}.hero p{font-size:20px;max-width:650px}
+.search{display:flex;gap:8px;max-width:760px;background:#fff;padding:8px;border-radius:16px}.search input,.search select{flex:1;border:0;padding:13px;font-size:16px;min-width:0}
+.btn{background:#ffc53d;color:#10231c;border:0;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer}.btn2{background:#0b6e4f;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}
+main{padding:28px 5%;max-width:1280px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 28px #0001}.card h3{margin:8px 0}.icon{font-size:36px}.badge{background:#e6f4ee;color:#0b6e4f;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d2;border-radius:10px;margin:6px 0 12px;font:inherit}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:9;overflow:auto}.box{background:#fff;max-width:560px;margin:5vh auto;padding:26px;border-radius:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{padding:10px 16px;border-radius:20px;border:1px solid #0b6e4f;background:#fff;cursor:pointer;font-weight:800}
+footer{background:#073b2a;color:#fff;padding:36px 5%}.small{font-size:13px;color:#5b6f66}.stat{font-size:34px;font-weight:900;color:#0b6e4f}
+@media(max-width:700px){nav{display:none}.search{flex-direction:column}}
+</style></head><body>
+<header><div class="logo">Mão<span>Certa</span> MZ</div><nav><button onclick="go('cats')">Serviços</button><button onclick="go('pros')">Profissionais</button><button onclick="go('how')">Como funciona</button><button onclick="openM('auth')">Entrar</button></nav><button class="btn" onclick="openM('request')">Publicar pedido</button></header>
+<section class="hero"><h1>Encontra profissionais de confiança. Resolve o que precisas.</h1><p>Electricistas, canalizadores, técnicos, limpeza e muito mais — começando em Maputo e Matola, com reputação construída em trabalhos reais.</p>
+<div class="search"><input id="q" placeholder="O que precisas? Ex.: reparar fuga de água"><select id="loc"><option>Maputo</option><option>Matola</option><option>Beira</option><option>Nampula</option></select><button class="btn" onclick="search()">Encontrar profissional</button></div>
+<p><button class="btn" onclick="openM('auth')">Oferecer serviços — registo grátis</button></p><p class="small" style="color:#fff">Fase 1: Maputo e Matola. Sem promessas falsas, sem avaliações inventadas.</p></section>
+<main>
+<h2 id="cats">Categorias populares</h2><div class="grid" id="catGrid"></div>
+<h2 id="pros">Profissionais em destaque</h2><p class="small">Perfis abaixo são <b>demonstração fictícia</b> para testar fluxos — nunca apresentados como prestadores reais. Profissionais reais aparecem após registo e verificação.</p><div class="grid" id="proGrid"></div>
+<h2 id="how">Como funciona</h2><div class="grid"><div class="card"><div class="icon">1️⃣</div><h3>Publica o pedido</h3><p>Descreve o problema, localização, urgência e orçamento.</p></div><div class="card"><div class="icon">2️⃣</div><h3>Compara propostas</h3><p>Preço, prazo e reputação lado a lado.</p></div><div class="card"><div class="icon">3️⃣</div><h3>Contrata e acompanha</h3><p>Estados claros até à conclusão.</p></div><div class="card"><div class="icon">4️⃣</div><h3>Avalia</h3><p>Só após contratação real concluída.</p></div></div>
+<h2>O meu painel</h2><div id="dash" class="card">Entra ou regista-te para gerir pedidos, propostas, contratações e avaliações.</div>
+<h2>Administração</h2><div class="card"><p class="small">Área de demonstração do painel admin (em produção: RBAC, só administradores).</p><div class="grid" id="metrics"></div>
+<label>Comissão da plataforma (%)</label><input id="commission" type="number" value="10" min="0" max="50"><button class="btn2" onclick="saveCommission()">Guardar comissão</button>
+<p class="small">Pagamentos: arquitetura preparada para M-Pesa/e-Mola/transferência via API+webhook autenticado. Nenhum pagamento é simulado como real; custódia/divisão só após requisitos legais e contrato com prestador autorizado.</p></div>
+</main>
+<footer><b>FazMoz MZ</b><p>Confiança • Rapidez • Segurança • Oportunidade</p><p class="small">Maputo • Matola — expansão progressiva. © 2026</p></footer>
+
+<div class="modal" id="m-auth"><div class="box"><button onclick="closeM('auth')">✕</button><h2>Entrar / Registar</h2>
+<select id="role"><option value="cliente">Cliente</option><option value="profissional">Profissional</option><option value="empresa">Empresa</option></select>
+<input id="name" placeholder="Nome completo"><input id="phone" placeholder="Telefone (ex.: 84xxxxxxx)"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Palavra-passe">
+<select id="city"><option>Maputo</option><option>Matola</option><option>Beira</option><option>Nampula</option></select><input id="hood" placeholder="Bairro">
+<button class="btn2" onclick="register()">Criar conta grátis</button><p class="small">MVP local: conta guardada neste dispositivo. Produção: Supabase Auth + verificação telefone/identidade (schema incluído).</p></div></div>
+
+<div class="modal" id="m-request"><div class="box"><button onclick="closeM('request')">✕</button><h2>Publicar pedido</h2>
+<select id="rcat"></select><textarea id="rdesc" placeholder="Descreve o problema"></textarea>
+<select id="rcity"><option>Maputo</option><option>Matola</option></select><input id="rhood" placeholder="Bairro">
+<select id="rurg"><option>Normal</option><option>Urgente (hoje)</option><option>Esta semana</option></select>
+<input id="rbudget" type="number" placeholder="Orçamento indicativo (MT, opcional)">
+<button class="btn2" onclick="publish()">Publicar e receber propostas</button></div></div>
+
+<script>
+const CATS=[["⚡","Electricidade"],["🚿","Canalização"],["❄️","Refrigeração e AC"],["🧹","Limpeza"],["🪚","Carpintaria"],["🏗️","Construção civil"],["🎨","Pintura"],["🚗","Mecânica automóvel"],["💻","Informática"],["📡","Redes e telecom"],["📸","Fotografia e vídeo"],["🎉","Eventos"],["💈","Cabeleireiros e barbeiros"],["💄","Maquilhagem e estética"],["🌿","Jardinagem"],["🚚","Transporte e mudanças"],["📚","Explicações e formação"],["🏢","Serviços empresariais"],["🔧","Reparações domésticas"],["✨","Outros serviços"]];
+const DEMO=[{n:"Profissional Demo A",c:"Electricidade",city:"Maputo",price:1500,rating:"—"},{n:"Profissional Demo B",c:"Canalização",city:"Matola",price:1200,rating:"—"},{n:"Empresa Demo C",c:"Limpeza",city:"Maputo",price:2500,rating:"—"}];
+let S=JSON.parse(localStorage.getItem('fazmoz')||'{"user":null,"requests":[],"commission":10}');
+const save=()=>localStorage.setItem('fazmoz',JSON.stringify(S));
+const $=id=>document.getElementById(id);
+function render(){
+ $('catGrid').innerHTML=CATS.map(c=>`<div class="card"><div class="icon">${c[0]}</div><h3>${c[1]}</h3><button class="btn2" onclick="pickCat('${c[1]}')">Pedir serviço</button></div>`).join('');
+ $('rcat').innerHTML=CATS.map(c=>`<option>${c[1]}</option>`).join('');
+ $('proGrid').innerHTML=DEMO.map((p,i)=>`<div class="card"><span class="badge">DEMONSTRAÇÃO</span><h3>${p.n}</h3><p>${p.c} • ${p.city}</p><p>Desde <b>${p.price} MT</b> • Avaliação: ${p.rating}</p><button class="btn2" onclick="pickCat('${p.c}')">Solicitar orçamento</button></div>`).join('');
+ const done=S.requests.filter(r=>r.status==='Concluído').length;
+ $('metrics').innerHTML=[["Utilizadores (local)",S.user?1:0],["Pedidos",S.requests.length],["Concluídos",done],["Comissão",S.commission+"%"]].map(m=>`<div><div class="stat">${m[1]}</div>${m[0]}</div>`).join('');
+ $('commission').value=S.commission;
+ if(S.user){$('dash').innerHTML=`<b>${S.user.name}</b> (${S.user.role}) — ${S.user.city}<hr>`+(S.requests.length?S.requests.map((r,i)=>`<div class="card"><b>${r.cat}</b> — ${r.desc}<br><span class="badge">${r.status}</span> ${r.city}/${r.hood} ${r.budget?r.budget+' MT':''}
+ ${r.proposals.map((pr,j)=>`<p>Proposta demo ${j+1}: <b>${pr.price} MT</b> • ${pr.days} dia(s) ${r.status==='A aguardar propostas'?`<button class="btn2" onclick="hire(${i},${j})">Escolher</button>`:''}</p>`).join('')}
+ ${r.status==='Contratação confirmada'?`<button class="btn2" onclick="advance(${i},'Trabalho em execução')">Iniciar trabalho</button>`:''}
+ ${r.status==='Trabalho em execução'?`<button class="btn2" onclick="advance(${i},'Concluído')">Marcar concluído</button>`:''}
+ ${r.status==='Concluído'&&!r.review?`<select id="rev${i}"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><button class="btn2" onclick="review(${i})">Avaliar</button>`:''}
+ ${r.review?`<p>⭐ Avaliação: ${r.review}/5</p>`:''}</div>`).join(''):'Sem pedidos ainda. Publica o primeiro!');}
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function openM(id){$('m-'+id).style.display='block'}function closeM(id){$('m-'+id).style.display='none'}
+function pickCat(c){openM('request');$('rcat').value=c}
+function search(){pickCat(CATS.find(c=>($('q').value||'').toLowerCase().includes(c[1].toLowerCase().slice(0,5)))?.[1]||'Outros serviços');$('rdesc').value=$('q').value;$('rcity').value=['Maputo','Matola'].includes($('loc').value)?$('loc').value:'Maputo'}
+function register(){if(!$('name').value||!$('phone').value)return alert('Nome e telefone obrigatórios');S.user={name:$('name').value,role:$('role').value,city:$('city').value};save();closeM('auth');render();alert('Conta criada. Bem-vindo à FazMoz!')}
+function publish(){if(!S.user){openM('auth');return alert('Regista-te primeiro')}if(!$('rdesc').value)return alert('Descreve o serviço');
+ const base=+$('rbudget').value||1500;S.requests.unshift({cat:$('rcat').value,desc:$('rdesc').value,city:$('rcity').value,hood:$('rhood').value,budget:$('rbudget').value,status:'A aguardar propostas',proposals:[{price:base,days:1},{price:Math.round(base*1.2),days:2}]});save();closeM('request');render();go('dash')}
+function hire(i,j){S.requests[i].status='Contratação confirmada';S.requests[i].chosen=j;save();render()}
+function advance(i,s){S.requests[i].status=s;save();render()}
+function review(i){S.requests[i].review=$('rev'+i).value;save();render()}
+function saveCommission(){S.commission=+$('commission').value;save();render();alert('Comissão guardada: '+S.commission+'%')}
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
